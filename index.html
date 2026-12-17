@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <title>BookShelf — sua biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/epubjs/dist/epub.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="BookShelf início"><span class="brand-mark">B</span>BookShelf</a>
+  <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar na biblioteca..." aria-label="Buscar livros"></label>
+  <button class="add-button" id="importButton">＋ <span>Adicionar livros</span></button>
+  <input id="fileInput" type="file" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple hidden>
+</header>
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">SUA BIBLIOTECA PESSOAL</p><h1>Um lugar para cada história.</h1><p class="subtitle">Seus livros, organizados do seu jeito.</p></div>
+    <div class="welcome-art" aria-hidden="true"><span>✦</span><i></i><b></b></div>
+  </section>
+  <nav class="tabs" aria-label="Estantes">
+    <button class="tab active" data-view="recent">Recentes</button>
+    <button class="tab" data-view="library">Biblioteca</button>
+    <button class="tab" data-view="favorites">Favoritos <small id="favoriteCount">0/24</small></button>
+  </nav>
+  <section class="shelf-section" id="recentView">
+    <div class="section-heading"><div><p class="eyebrow">CONTINUE DE ONDE PAROU</p><h2>Lidos recentemente</h2></div><span class="section-count" id="recentCount">0 livros</span></div>
+    <div class="shelf-viewport"><div class="book-grid recent-grid" id="recentShelf"></div></div>
+    <p class="empty-state" id="recentEmpty">Sua estante ainda está vazia. Adicione um PDF ou EPUB para começar.</p>
+  </section>
+  <section class="shelf-section hidden" id="libraryView">
+    <div class="section-heading"><div><p class="eyebrow">TODAS AS SUAS HISTÓRIAS</p><h2>Biblioteca</h2></div><span class="section-count" id="libraryCount">0 livros</span></div>
+    <div class="library-track" id="libraryTrack"></div>
+    <div class="shelf-controls"><button id="prevPage" aria-label="Estante anterior">←</button><span id="pageLabel">Estante 1 de 1</span><button id="nextPage" aria-label="Próxima estante">→</button></div>
+    <p class="empty-state" id="libraryEmpty">Seus livros aparecerão aqui. Cada estante comporta 24 livros.</p>
+  </section>
+  <section class="shelf-section hidden" id="favoritesView">
+    <div class="section-heading"><div><p class="eyebrow">SELEÇÃO ESPECIAL</p><h2>Favoritos</h2></div><span class="section-count">Uma estante · 24 lugares</span></div>
+    <div class="shelf-viewport"><div class="book-grid" id="favoriteShelf"></div></div>
+    <p class="hint">Pressione e arraste um livro para reorganizar. Solte em um espaço vazio para mudar sua posição.</p>
+    <p class="empty-state" id="favoriteEmpty">Marque livros com ☆ para colocá-los nesta estante.</p>
+  </section>
+</main>
+<dialog id="readerDialog" class="reader-dialog">
+  <div class="reader-top"><div><p class="eyebrow">EM LEITURA</p><h2 id="readerTitle">Livro</h2></div><button id="closeReader" class="icon-button">✕</button></div>
+  <div id="readerContent" class="reader-content"></div>
+  <div class="reader-footer"><span id="readerStatus">O progresso é mantido neste dispositivo.</span><button id="readerFavorite">☆ Favoritar</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer>BookShelf <span>•</span> Seus livros ficam neste dispositivo.</footer>
+</body>
+</html>
